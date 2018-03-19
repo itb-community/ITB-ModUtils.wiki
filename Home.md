@@ -1,14 +1,15 @@
 # Table of Contents
 
 * Modding in Into the Breach
-  * [Installing Mods](TODO)
-  * [Creating Mods](TODO)
+  * [Installing Mods](installing-mods)
+  * [Creating Mods](creating-mods)
 
 * Userdata types and functions used by the game
   * [All](https://gist.github.com/Tarmean/39ba61569585d91fcd37517ebca68fc9)
-  * [Global](Global-functions)
-  * [Unknown functions](Unknown-functions)
-  * [Constants](Constants)
+  * [Global](global-functions)
+  * [Unknown functions](unknown-functions)
+  * [Constants](constants)  
+.
 
   * [Board](Board)
   * [Pawn](Pawn)
