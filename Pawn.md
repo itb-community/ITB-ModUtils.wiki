@@ -15,7 +15,9 @@ A `Pawn` is what the game calls every unit on the game board. The mechs the play
 ### ~GetCustomPositionScore~
 ### ~GetDangerScore~
 ### ~GetDeathEffect~
-### ~GetHealth~
+### [int GetHealth()](#int-gethealth)
+
+Returns a number indicating the amount of remaining health this Pawn has.
 
 ### [int GetId()](#int-getid)
 
@@ -23,7 +25,10 @@ Returns a number the game uses to uniquely identify this particular Pawn.
 
 ### ~GetMechName~
 ### ~GetMoveSpeed~
-### ~GetPathProf~
+### [boolean GetPathProf(int)](#boolean-getpathprofint)
+
+
+
 ### ~GetPersonality~
 ### ~GetPilotName~
 ### ~GetSelectedWeapon~
