@@ -217,7 +217,7 @@ Returns `true` if this Pawn has been damaged and is no longer at full HP. Return
 
 Signature: `boolean IsDead()`
 
-Appears to always return `false`. Use `Board:IsPawnDead(id)` instead.
+Appears to always return `false`. Use [`Board:IsPawnDead(id)`](https://github.com/kartoFlane/ITB-ModApi-Ext/wiki/Board#ispawndead) instead.
 
 ### IsEnemy
 
@@ -229,7 +229,7 @@ Returns `true` if the Pawn is hostile to the player. `false` if it is friendly o
 
 Signature: `boolean IsFire()`
 
-Returns `true` if the Pawn is afflicted by the Fire status.
+Returns `true` if the Pawn is afflicted by the Fire status. `false` otherwise.
 
 ### IsFlying
 
