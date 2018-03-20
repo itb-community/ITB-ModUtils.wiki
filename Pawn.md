@@ -297,7 +297,7 @@ Instantly kills this Pawn. Changing the value of the argument had no noticeable 
 
 Signature: `boolean Move(Point)`
 
-Orders the Pawn to move towards the specified point. This function ignores the Pawn's normal move speed, meaning that as long as there is a path to the specified point, the Pawn will reach it. If the point is occupied by another Pawn, building, mountain, or another obstacle, the Pawn will move to the nearest available point. If no path is available (eg. blocked by Vek), then the Pawn will not move. If the Pawn's turn is over, this function returns `false`. Otherwise appears to always return `true` (even for points outside of the game board).
+Orders the Pawn to move towards the specified point. This function ignores the Pawn's normal move speed, meaning that as long as there is a path to the specified point, the Pawn will reach it. If the point is occupied by another Pawn, building, mountain, or another obstacle, the Pawn will move to the nearest available point. If no path is available (eg. blocked by Vek), then the Pawn will not move. If the Pawn's turn is over, this function does nothing and returns `false`. Otherwise appears to always return `true` (even for points outside of the game board).
 
 ### ResetUses
 
