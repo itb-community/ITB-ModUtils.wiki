@@ -237,7 +237,11 @@ Signature: `boolean IsFlying()`
 
 Returns `true` if this Pawn is flying. `false` otherwise.
 
-### ~IsFrozen~
+### IsFrozen
+
+Signature: `boolean IsFrozen()`
+
+Returns `true` if this Pawn is frozen. `false` otherwise.
 
 ### ~IsGrappled~
 
@@ -245,11 +249,23 @@ Returns `true` if this Pawn is flying. `false` otherwise.
 
 ### ~IsJumper~
 
-### ~IsMech~
+### IsMech
 
-### ~IsPlayer~
+Signature: `boolean IsMech()`
 
-### ~IsRanged~
+Returns `true` if this Pawn is a mech, ie. has the `Repair` skill. `false` otherwise.
+
+### IsPlayer
+
+Signature: `boolean IsPlayer()`
+
+Appears to returns `true` if this Pawn is not hostile to the player, regardless of whether the player can actually control the pawn or not. `false` for enemy pawns.
+
+### IsRanged
+
+Signature: `boolean IsRanged()`
+
+Appears to always return `false` for player mechs. For other pawns, returns `true` if the pawn has a ranged attack. `false` otherwise.
 
 ### IsSelected
 
@@ -287,7 +303,9 @@ Orders the Pawn to move towards the specified point. This function ignores the P
 
 Signature: `ResetUses()`
 
-**UNDOCUMENTED** Takes no arguments, returns nothing. ???
+**UNDOCUMENTED**
+
+Takes no arguments, returns nothing. ???
 
 ### Retreat
 
@@ -321,7 +339,11 @@ Signature: `SetInvisible(boolean)`
 
 Makes this Pawn invisible. Invisible pawns still occupy spaces they stand on, and can be selected by the player. Invisible enemies still execute their attacks, and their attack predictions are still visible to the player.
 
-### ~SetMech~
+### SetMech
+
+Signature: `SetMech()`
+
+Sets the type of the unit to mech. Gives the pawn the `Repair` skill.
 
 ### ~SetMissionCritical~
 
@@ -333,7 +355,11 @@ Sets the move speed of this Pawn to the specified value. Negative values are cap
 
 ### ~SetMutation~
 
-### ~SetNeutral~
+### SetNeutral
+
+Signature: `SetNeutral(boolean)`
+
+Has no apparent effect for player's mechs and enemy pawns. For non-mech pawns under the player's control, setting this to `true` allows to revoke the player's control over the Pawn. Setting to `false` restores player's control over the pawn. Neutral units are controlled by the computer during enemy turn.
 
 ### SetPowered
 
