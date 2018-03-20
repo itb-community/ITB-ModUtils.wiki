@@ -73,15 +73,29 @@ List of functions:
 ## Functions
 
 ### ~AddMoveBonus~
+
 ### ~AddWeapon~
+
 ### ~ClearQueued~
-### ~Fall~
+
+### Fall
+
+Signature: `Fall()`
+
+For player's mechs has no effect -- only plays a whooshing sound as if the Pawn were falling, but has no other noticeable effect. For enemy pawns, makes them fall down as if they were thrown into a chasm, even if the tile they're standing on is solid ground.
+
 ### ~FireWeapon~
+
 ### ~FlyAway~
+
 ### ~GetArmedWeaponId~
+
 ### ~GetCustomPositionScore~
+
 ### ~GetDangerScore~
+
 ### ~GetDeathEffect~
+
 ### GetHealth
 
 Signature: `int GetHealth()`
@@ -174,8 +188,15 @@ Signature: `string GetType()`
 Returns the name of the pawn in Lua files. For example, for the Rift Walker's Prime mech, this function returns `PunchMech`; for the basic Leaper Vek, this function returns `Leaper1`, and so on.
 
 ### ~GuardPawn~
+
 ### ~IsAbility~
-### ~IsAcid~
+
+### IsAcid
+
+Signature: `boolean IsAcid()`
+
+Returns `true` if this Pawn is affected by ACID. `false` otherwise.
+
 ### IsActive
 
 Signature: `boolean IsActive()`
@@ -183,7 +204,9 @@ Signature: `boolean IsActive()`
 Returns `true` if this Pawn can still move this turn. `false` if this Pawn has already moved this turn.
 
 ### ~IsAvoidingMines~
+
 ### ~IsBusy~
+
 ### IsDamaged
 
 Signature: `boolean IsDamaged()`
@@ -215,12 +238,19 @@ Signature: `boolean IsFlying()`
 Returns `true` if this Pawn is flying. `false` otherwise.
 
 ### ~IsFrozen~
+
 ### ~IsGrappled~
+
 ### ~IsGuarding~
+
 ### ~IsJumper~
+
 ### ~IsMech~
+
 ### ~IsPlayer~
+
 ### ~IsRanged~
+
 ### IsSelected
 
 Signature: `boolean IsSelected()`
@@ -235,8 +265,11 @@ Signature: `boolean IsShield()`
 Returns `true` if the Pawn is shielded. `false` otherwise.
 
 ### ~IsTeleporter~
+
 ### ~IsUndoPossible~
+
 ### ~IsWeaponArmed~
+
 ### Kill
 
 Signature: `Kill(boolean)`
@@ -250,9 +283,24 @@ Signature: `boolean Move(Point)`
 
 Orders the Pawn to move towards the specified point. This function ignores the Pawn's normal move speed, meaning that as long as there is a path to the specified point, the Pawn will reach it. If the point is occupied by another Pawn, building, mountain, or another obstacle, the Pawn will move to the nearest available point. If no path is available (eg. blocked by Vek), then the Pawn will not move. If the Pawn's turn is over, this function returns `false`. Otherwise appears to always return `true` (even for points outside of the game board).
 
-### ~ResetUses~
-### ~Retreat~
-### ~SetAcid~
+### ResetUses
+
+Signature: `ResetUses()`
+
+**UNDOCUMENTED** Takes no arguments, returns nothing. ???
+
+### Retreat
+
+Signature: `Retreat()`
+
+Appears to just kill the Pawn. Normal death animation is played, Vek do not burrow away.
+
+### SetAcid
+
+Signature: `SetAcid(boolean)`
+
+Setting this to `true` makes the Pawn affected by ACID. Setting to `false` removes it.
+
 ### SetActive
 
 Signature: `SetActive(boolean)`
@@ -260,7 +308,13 @@ Signature: `SetActive(boolean)`
 Setting this to `false` marks the Pawn as having already made its move this turn. Can be set back to `true` to mark the Pawn as if it hasn't made its move this turn yet. **Setting this to `true` doesn't allow you to move twice in a single turn**.
 
 ### ~SetCustomAnim~
-### ~SetFrozen~
+
+### SetFrozen
+
+Signature: `SetFrozen(boolean)`
+
+Setting this to `true` freezes the Pawn, encasing it in ice. Setting this to `false` frees the Pawn from ice. Animations play as expected.
+
 ### SetInvisible
 
 Signature: `SetInvisible(boolean)`
@@ -268,7 +322,9 @@ Signature: `SetInvisible(boolean)`
 Makes this Pawn invisible. Invisible pawns still occupy spaces they stand on, and can be selected by the player. Invisible enemies still execute their attacks, and their attack predictions are still visible to the player.
 
 ### ~SetMech~
+
 ### ~SetMissionCritical~
+
 ### SetMoveSpeed
 
 Signature: `SetMoveSpeed(int)`
@@ -276,7 +332,9 @@ Signature: `SetMoveSpeed(int)`
 Sets the move speed of this Pawn to the specified value. Negative values are capped to 0.
 
 ### ~SetMutation~
+
 ### ~SetNeutral~
+
 ### SetPowered
 
 Signature: `SetPowered(boolean)`
@@ -284,7 +342,13 @@ Signature: `SetPowered(boolean)`
 Settings this to `false` causes the Pawn to become permanently inactive, until set back to `true`. The Pawn will not become active during its turn, and its animation will be suspended.
 
 ### ~SetPriorityTarget~
-### ~SetShield~
+
+### SetShield
+
+Signature: `SetShield(boolean)`
+
+Setting this to `true` puts a shield bubble on the Pawn. Setting to `false` removes the shield. Animation plays as expected, but there's no sound.
+
 ### SetSpace
 
 Signature: `SetSpace(Point)`
@@ -292,4 +356,9 @@ Signature: `SetSpace(Point)`
 Forcibly moves the Pawn to the specified point, ignoring all game limitations. Can be used to move the Pawn on top of another pawn, a building, or mountain -- even outside the game board.
 
 ### ~SetTeam~
-### ~SpawnAnimation~
+
+### SpawnAnimation
+
+Signature: `SpawnAnimation()`
+
+Plays the Pawn's spawning animation. Mechs fall down the sky, Vek burrow out of the ground.
