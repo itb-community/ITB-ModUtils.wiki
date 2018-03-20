@@ -94,17 +94,51 @@ Signature: `int GetId()`
 
 Returns a number the game uses to uniquely identify this particular Pawn.
 
-### ~GetMechName~
-### ~GetMoveSpeed~
+### GetMechName
+
+Signature: `string GetMechName()`
+
+Returns the Pawn's display name. Works for Vek as well.
+
+### GetMoveSpeed
+
+Signature: `int GetMoveSpeed()`
+
+Returns the number of squares the Pawn can move (ie. its move speed).
+
 ### GetPathProf
 
 Signature: `boolean GetPathProf(Point, int)`
 
-Checks whether this pawn can reach the specified point from its current position, using the specified pathing logic (ground or flying).
+Checks whether this pawn can reach the specified point from its current position, using the specified pathing logic constant:
 
-### ~GetPersonality~
-### ~GetPilotName~
-### ~GetSelectedWeapon~
+- PATH_FLYER
+- PATH_GROUND
+- PATH_MASSIVE
+- PATH_PHASING
+- PATH_PROJECTILE
+- PATH_ROADRUNNER
+
+### GetPersonality
+
+Signature: `string GetPersonality()`
+
+**UNDOCUMENTED**
+
+### GetPilotName
+
+Signature: `string GetPilotName(int)`
+
+Returns the last name of the Pawn's pilot. For Vek, returns their display name.
+
+### GetSelectedWeapon
+
+Signature: `int GetSelectedWeapon()`
+
+**UNDOCUMENTED**
+
+Appears to always return 0?
+
 ### GetSpace
 
 Signature: `Point GetSpace()`
@@ -112,7 +146,20 @@ Signature: `Point GetSpace()`
 Returns the position of this Pawn on the game board as a Point.
 
 ### ~GetTarget~
-### ~GetTeam~
+### GetTeam
+
+Signature: `int GetTeam()`
+
+Returns number representing the team this Pawn belongs to:
+
+- TEAM_ANY
+- TEAM_BOTS
+- TEAM_ENEMY
+- TEAM_ENEMY_MAJOR
+- TEAM_MECH
+- TEAM_NONE
+- TEAM_PLAYER
+
 ### ~GetTurnCount~
 
 ### GetType
@@ -124,13 +171,33 @@ Returns the name of the pawn in Lua files. For example, for the Rift Walker's Pr
 ### ~GuardPawn~
 ### ~IsAbility~
 ### ~IsAcid~
-### ~IsActive~
+### IsActive
+
+Signature: `boolean IsActive()`
+
+Returns `true` if this Pawn can still move this turn. `false` if this Pawn has already moved this turn.
+
 ### ~IsAvoidingMines~
 ### ~IsBusy~
 ### ~IsDamaged~
-### ~IsDead~
-### ~IsEnemy~
-### ~IsFire~
+### IsDead
+
+Signature: `boolean IsDead()`
+
+Appears to always return `false`. Use `Board:IsPawnDead(id)` instead.
+
+### IsEnemy
+
+Signature: `boolean IsEnemy()`
+
+Returns `true` if the Pawn is hostile to the player. `false` if it is friendly or neutral.
+
+### IsFire
+
+Signature: `boolean IsFire()`
+
+Returns `true` if the Pawn is afflicted by the Fire status.
+
 ### ~IsFlying~
 ### ~IsFrozen~
 ### ~IsGrappled~
@@ -139,8 +206,19 @@ Returns the name of the pawn in Lua files. For example, for the Rift Walker's Pr
 ### ~IsMech~
 ### ~IsPlayer~
 ### ~IsRanged~
-### ~IsSelected~
-### ~IsShield~
+### IsSelected
+
+Signature: `boolean IsSelected()`
+
+Returns `true` if the Pawn is currently selected by the player. `false` otherwise.  
+**Note**: during enemy turn, Pawns taking action are automatically selected.
+
+### IsShield
+
+Signature: `boolean IsShield()`
+
+Returns `true` if the Pawn is shielded. `false` otherwise.
+
 ### ~IsTeleporter~
 ### ~IsUndoPossible~
 ### ~IsWeaponArmed~
@@ -151,22 +229,47 @@ Signature: `Kill(boolean)`
 Instantly kills this Pawn. Changing the value of the argument had no noticeable effect.  
 **Note**: this function failed to kill a Pawn that had 999 HP.
 
-### ~Move~
+### Move
+
+Signature: `boolean Move(Point)`
+
+Orders the Pawn to move towards the specified point. This function ignores the Pawn's normal move speed, meaning that as long as there is a path to the specified point, the Pawn will reach it. If the point is occupied by another Pawn, building, mountain, or another obstacle, the Pawn will move to the nearest available point. If no path is available (eg. blocked by Vek), then the Pawn will not move. If the Pawn's turn is over, this function returns `false`. Otherwise appears to always return `true` (even for points outside of the game board).
+
 ### ~ResetUses~
 ### ~Retreat~
 ### ~SetAcid~
 ### SetActive
+
+Signature: `SetActive(boolean)`
+
+Setting this to `false` marks the Pawn as having already made its move this turn. Can be set back to `true` to mark the Pawn as if it hasn't made its move this turn yet. **Setting this to `true` doesn't allow you to move twice in a single turn**.
+
 ### ~SetCustomAnim~
 ### ~SetFrozen~
 ### ~SetInvisible~
 ### ~SetMech~
 ### ~SetMissionCritical~
-### ~SetMoveSpeed~
+### SetMoveSpeed
+
+Signature: `SetMoveSpeed(int)`
+
+Sets the move speed of this Pawn to the specified value. Negative values are capped to 0.
+
 ### ~SetMutation~
 ### ~SetNeutral~
-### ~SetPowered~
+### SetPowered
+
+Signature: `SetPowered(boolean)`
+
+Settings this to `false` causes the Pawn to become permanently inactive, until set back to `true`. The Pawn will not become active during its turn, and its animation will be suspended.
+
 ### ~SetPriorityTarget~
 ### ~SetShield~
-### ~SetSpace~
+### SetSpace
+
+Signature: `SetSpace(Point)`
+
+Forcibly moves the Pawn to the specified point, ignoring all game limitations. Can be used to move the Pawn on top of another pawn, a building, or mountain -- even outside the game board.
+
 ### ~SetTeam~
 ### ~SpawnAnimation~
