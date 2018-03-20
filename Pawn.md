@@ -112,7 +112,7 @@ Returns a number the game uses to uniquely identify this particular Pawn.
 
 Signature: `string GetMechName()`
 
-Returns the Pawn's display name. Works for Vek as well.
+Returns the Pawn's display name. Works for Vek as well. Examples: for `PunchMech` returns `Punch Mech`; for `Leaper1` returns `Leaper`.
 
 ### GetMoveSpeed
 
