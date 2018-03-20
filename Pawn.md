@@ -80,7 +80,7 @@ List of functions:
 
 ### Fall
 
-Signature: `Fall()`
+Signature: `void Fall()`
 
 For player's mechs has no effect -- only plays a whooshing sound as if the Pawn were falling, but has no other noticeable effect. For enemy pawns, makes them fall down as if they were thrown into a chasm, even if the tile they're standing on is solid ground.
 
@@ -288,7 +288,7 @@ Returns `true` if the Pawn is shielded. `false` otherwise.
 
 ### Kill
 
-Signature: `Kill(boolean)`
+Signature: `void Kill(boolean)`
 
 Instantly kills this Pawn. Changing the value of the argument had no noticeable effect.  
 **Note**: this function failed to kill a Pawn that had 999 HP.
@@ -301,7 +301,7 @@ Orders the Pawn to move towards the specified point. This function ignores the P
 
 ### ResetUses
 
-Signature: `ResetUses()`
+Signature: `void ResetUses()`
 
 **UNDOCUMENTED**
 
@@ -309,19 +309,19 @@ Takes no arguments, returns nothing. ???
 
 ### Retreat
 
-Signature: `Retreat()`
+Signature: `void Retreat()`
 
 Appears to just kill the Pawn. Normal death animation is played, Vek do not burrow away.
 
 ### SetAcid
 
-Signature: `SetAcid(boolean)`
+Signature: `void SetAcid(boolean)`
 
 Setting this to `true` makes the Pawn affected by ACID. Setting to `false` removes it.
 
 ### SetActive
 
-Signature: `SetActive(boolean)`
+Signature: `void SetActive(boolean)`
 
 Setting this to `false` marks the Pawn as having already made its move this turn. Can be set back to `true` to mark the Pawn as if it hasn't made its move this turn yet. **Setting this to `true` doesn't allow you to move twice in a single turn**.
 
@@ -329,19 +329,19 @@ Setting this to `false` marks the Pawn as having already made its move this turn
 
 ### SetFrozen
 
-Signature: `SetFrozen(boolean)`
+Signature: `void SetFrozen(boolean)`
 
 Setting this to `true` freezes the Pawn, encasing it in ice. Setting this to `false` frees the Pawn from ice. Animations play as expected.
 
 ### SetInvisible
 
-Signature: `SetInvisible(boolean)`
+Signature: `void SetInvisible(boolean)`
 
 Makes this Pawn invisible. Invisible pawns still occupy spaces they stand on, and can be selected by the player. Invisible enemies still execute their attacks, and their attack predictions are still visible to the player.
 
 ### SetMech
 
-Signature: `SetMech()`
+Signature: `void SetMech()`
 
 Sets the type of the unit to mech. Gives the pawn the `Repair` skill.
 
@@ -349,7 +349,7 @@ Sets the type of the unit to mech. Gives the pawn the `Repair` skill.
 
 ### SetMoveSpeed
 
-Signature: `SetMoveSpeed(int)`
+Signature: `void SetMoveSpeed(int)`
 
 Sets the move speed of this Pawn to the specified value. Negative values are capped to 0.
 
@@ -357,13 +357,13 @@ Sets the move speed of this Pawn to the specified value. Negative values are cap
 
 ### SetNeutral
 
-Signature: `SetNeutral(boolean)`
+Signature: `void SetNeutral(boolean)`
 
 Has no apparent effect for player's mechs and enemy pawns. For non-mech pawns under the player's control, setting this to `true` allows to revoke the player's control over the Pawn. Setting to `false` restores player's control over the pawn. Neutral units are controlled by the computer during enemy turn.
 
 ### SetPowered
 
-Signature: `SetPowered(boolean)`
+Signature: `void SetPowered(boolean)`
 
 Settings this to `false` causes the Pawn to become permanently inactive, until set back to `true`. The Pawn will not become active during its turn, and its animation will be suspended.
 
@@ -371,13 +371,13 @@ Settings this to `false` causes the Pawn to become permanently inactive, until s
 
 ### SetShield
 
-Signature: `SetShield(boolean)`
+Signature: `void SetShield(boolean)`
 
 Setting this to `true` puts a shield bubble on the Pawn. Setting to `false` removes the shield. Animation plays as expected, but there's no sound.
 
 ### SetSpace
 
-Signature: `SetSpace(Point)`
+Signature: `void SetSpace(Point)`
 
 Forcibly moves the Pawn to the specified point, ignoring all game limitations. Can be used to move the Pawn on top of another pawn, a building, or mountain -- even outside the game board.
 
@@ -385,6 +385,6 @@ Forcibly moves the Pawn to the specified point, ignoring all game limitations. C
 
 ### SpawnAnimation
 
-Signature: `SpawnAnimation()`
+Signature: `void SpawnAnimation()`
 
 Plays the Pawn's spawning animation. Mechs fall down the sky, Vek burrow out of the ground.
