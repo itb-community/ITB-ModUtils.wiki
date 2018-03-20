@@ -145,7 +145,12 @@ Signature: `Point GetSpace()`
 
 Returns the position of this Pawn on the game board as a Point.
 
-### ~GetTarget~
+### GetTarget
+
+Signature: `Point GetTarget()`
+
+Appears to always return a Point with both `x` and `y` set to -1.
+
 ### GetTeam
 
 Signature: `int GetTeam()`
@@ -179,7 +184,12 @@ Returns `true` if this Pawn can still move this turn. `false` if this Pawn has a
 
 ### ~IsAvoidingMines~
 ### ~IsBusy~
-### ~IsDamaged~
+### IsDamaged
+
+Signature: `boolean IsDamaged()`
+
+Returns `true` if this Pawn has been damaged and is no longer at full HP. Returns `false` otherwise. If this Pawn has taken damage and then regained the lost health, this function returns `false`.
+
 ### IsDead
 
 Signature: `boolean IsDead()`
@@ -198,7 +208,12 @@ Signature: `boolean IsFire()`
 
 Returns `true` if the Pawn is afflicted by the Fire status.
 
-### ~IsFlying~
+### IsFlying
+
+Signature: `boolean IsFlying()`
+
+Returns `true` if this Pawn is flying. `false` otherwise.
+
 ### ~IsFrozen~
 ### ~IsGrappled~
 ### ~IsGuarding~
@@ -246,7 +261,12 @@ Setting this to `false` marks the Pawn as having already made its move this turn
 
 ### ~SetCustomAnim~
 ### ~SetFrozen~
-### ~SetInvisible~
+### SetInvisible
+
+Signature: `SetInvisible(boolean)`
+
+Makes this Pawn invisible. Invisible pawns still occupy spaces they stand on, and can be selected by the player. Invisible enemies still execute their attacks, and their attack predictions are still visible to the player.
+
 ### ~SetMech~
 ### ~SetMissionCritical~
 ### SetMoveSpeed
