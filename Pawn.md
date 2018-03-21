@@ -86,7 +86,11 @@ For player's mechs has no effect -- only plays a whooshing sound as if the Pawn 
 
 ### ~FireWeapon~
 
-### ~FlyAway~
+### FlyAway
+
+Signature: `void FlyAway()`
+
+Causes the Pawn to fly away upwards, and die instantly.
 
 ### ~GetArmedWeaponId~
 
@@ -381,7 +385,19 @@ Signature: `void SetSpace(Point)`
 
 Forcibly moves the Pawn to the specified point, ignoring all game limitations. Can be used to move the Pawn on top of another pawn, a building, or mountain -- even outside the game board.
 
-### ~SetTeam~
+### SetTeam
+
+Signature: `void SetTeam(int)`
+
+Sets the team of the Pawn. This changes ownership of the Pawn, making it hostile to the player or controllable by them. Team constants:
+
+- TEAM_ANY
+- TEAM_BOTS
+- TEAM_ENEMY
+- TEAM_ENEMY_MAJOR
+- TEAM_MECH
+- TEAM_NONE
+- TEAM_PLAYER
 
 ### SpawnAnimation
 
