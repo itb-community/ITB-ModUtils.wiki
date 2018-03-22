@@ -221,7 +221,9 @@ Returns `true` if this Pawn has been damaged and is no longer at full HP. Return
 
 Signature: `boolean IsDead()`
 
-Appears to always return `false`. Use [`Board:IsPawnDead(id)`](https://github.com/kartoFlane/ITB-ModApi-Ext/wiki/Board#ispawndead) instead.
+Appears to always return `false`.
+
+Hypothesis: returns `true` when the Pilot in the Mech has died.
 
 ### IsEnemy
 
