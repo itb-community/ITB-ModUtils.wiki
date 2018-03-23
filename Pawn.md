@@ -191,7 +191,11 @@ Signature: `string GetType()`
 
 Returns the name of the pawn in Lua files. For example, for the Rift Walker's Prime mech, this function returns `PunchMech`; for the basic Leaper Vek, this function returns `Leaper1`, and so on.
 
-### ~GuardPawn~
+### GuardPawn
+
+Signature: `void GuardPawn(boolean)`
+
+Doesn't make the Pawn unpushable. Appears to have no effect, regardless of the argument.
 
 ### ~IsAbility~
 
@@ -251,7 +255,11 @@ Returns `true` if this Pawn is frozen. `false` otherwise.
 
 ### ~IsGrappled~
 
-### ~IsGuarding~
+### IsGuarding
+
+Signature: `boolean IsGuarding()`
+
+Returns `true` if this Pawn is immune to push effects. `false` otherwise
 
 ### IsJumper
 
