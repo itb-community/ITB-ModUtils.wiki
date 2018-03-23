@@ -72,7 +72,13 @@ List of functions:
 
 ## Functions
 
-### ~AddMoveBonus~
+### AddMoveBonus
+
+Signature: `void AddMoveBonus(int)`
+
+Gives the Pawn bonus movement speed. When called with positive values, also puts the "Kickoff Boosters" status effect on the Pawn. Calling this function with 0 removes the status effect, and bonus movement. Can be called with negative values to temporarily reduce the Pawn's movement speed.
+
+Calling this after the Pawn has already moved does not allow it to move again this turn.
 
 ### ~AddWeapon~
 
