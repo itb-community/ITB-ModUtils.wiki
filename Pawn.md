@@ -191,7 +191,11 @@ Returns number representing the team this Pawn belongs to:
 - TEAM_NONE
 - TEAM_PLAYER
 
-### ~GetTurnCount~
+### GetTurnCount
+
+Signature: `int GetTurnCount()`
+
+Returns the number of turns the Pawn has been alive for.
 
 ### GetType
 
