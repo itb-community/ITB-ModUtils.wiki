@@ -84,7 +84,13 @@ Signature: `void Fall()`
 
 For player's mechs has no effect -- only plays a whooshing sound as if the Pawn were falling, but has no other noticeable effect. For enemy pawns, makes them fall down as if they were thrown into a chasm, even if the tile they're standing on is solid ground.
 
-### ~FireWeapon~
+### FireWeapon
+
+Signature: `boolean FireWeapon(Point, int)`
+
+Orders the Pawn to fire its weapon in the specified index at the specified location. This ends the Pawn's turn, but can be used to fire the Pawn's weapon even if its turn is over. Returns `false` if the weapon cannot be fired at the specified point, or the Pawn doesn't have a weapon equipped at the specified index. `true` if the weapon has been successfully fired.
+
+*Note*: if the weapon in the specified index is a passive, the Pawn's turn is ended and the screen shakes, but no damage is done.
 
 ### FlyAway
 
