@@ -92,7 +92,11 @@ Signature: `void FlyAway()`
 
 Causes the Pawn to fly away upwards, and die instantly.
 
-### ~GetArmedWeaponId~
+### GetArmedWeaponId
+
+Signature: `int GetArmedWeaponId()`
+
+For player-controlled Pawns and while in targeting mode, returns index of the weapon that the player is currently aiming. Returns `-1` otherwise.
 
 ### ~GetCustomPositionScore~
 
@@ -141,7 +145,7 @@ Checks whether this pawn can reach the specified point from its current position
 
 Signature: `string GetPersonality()`
 
-**UNDOCUMENTED**
+Returns the name of the Personality associated with the pilot of the Pawn. Returns `Artificial` for unpiloted Mechs, Pawns with no pilot and Vek.
 
 ### GetPilotName
 
@@ -153,9 +157,7 @@ Returns the last name of the Pawn's pilot. For Vek, returns their display name.
 
 Signature: `int GetSelectedWeapon()`
 
-**UNDOCUMENTED**
-
-Appears to always return 0?
+For Pawns with a queued attack, returns index of the weapon whose attack has been queued.
 
 ### GetSpace
 
@@ -253,7 +255,11 @@ Signature: `boolean IsFrozen()`
 
 Returns `true` if this Pawn is frozen. `false` otherwise.
 
-### ~IsGrappled~
+### IsGrappled
+
+Signature: `boolean IsGrappled()`
+
+Returns `true` if the Pawn is caught in webbing, and unable to move. `false` otherwise.
 
 ### IsGuarding
 
