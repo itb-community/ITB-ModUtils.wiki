@@ -253,7 +253,11 @@ Returns `true` if this Pawn is frozen. `false` otherwise.
 
 ### ~IsGuarding~
 
-### ~IsJumper~
+### IsJumper
+
+Signature: `boolean IsJumper()`
+
+Returns `true` if this Pawn moves by leaping to its destination. `false` otherwise.
 
 ### IsMech
 
@@ -286,7 +290,11 @@ Signature: `boolean IsShield()`
 
 Returns `true` if the Pawn is shielded. `false` otherwise.
 
-### ~IsTeleporter~
+### IsTeleporter
+
+Signature: `boolean IsTeleporter()`
+
+Returns `true` if this Pawn moves by teleporting directly to its destination. `false` otherwise.
 
 ### ~IsUndoPossible~
 
@@ -329,7 +337,9 @@ Setting this to `true` makes the Pawn affected by ACID. Setting to `false` remov
 
 Signature: `void SetActive(boolean)`
 
-Setting this to `false` marks the Pawn as having already made its move this turn. Can be set back to `true` to mark the Pawn as if it hasn't made its move this turn yet. **Setting this to `true` doesn't allow you to move twice in a single turn**.
+Setting this to `false` marks the Pawn as having already made its move this turn. Can be set back to `true` to mark the Pawn as if it hasn't made its move this turn yet.
+
+Setting this to `true` after the Pawn has already made its move this turn will allow it to attack again. If the Pawn has attacked without moving, this allows the Pawn to move again.
 
 ### ~SetCustomAnim~
 
