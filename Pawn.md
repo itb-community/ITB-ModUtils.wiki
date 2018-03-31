@@ -371,7 +371,17 @@ Setting this to `false` marks the Pawn as having already made its move this turn
 
 Setting this to `true` after the Pawn has already made its move this turn will allow it to attack again. If the Pawn has attacked without moving, this allows the Pawn to move again.
 
-### ~SetCustomAnim~
+### SetCustomAnim
+
+Signature: `void SetCustomAnim(string)`
+
+Sets the animation of the pawn to the animation with the specified name.
+
+This allows to change the appearance of a pawn for the remainder of the mission. The argument can be either an animation namespace (eg. `MechPunch`) - in which case the pawn will use all animations within that namespace (`a`, `_broken`, `death`, etc.) or a specific animation (eg. `MechPunch_broken`). Any animation defined in `animations.lua` is a valid argument.
+
+The appearance persists after the mission is over, displaying the custom animation in island view. However, it is reset back to the mech's normal appearance when a new mission is started.
+
+To revert back to the pawn's default animation, use `pawn:SetCustomAnim(_G[pawn:GetType()].Image)`
 
 ### SetFrozen
 
