@@ -82,7 +82,11 @@ Calling this after the Pawn has already moved does not allow it to move again th
 
 ### ~AddWeapon~
 
-### ~ClearQueued~
+### ClearQueued
+
+Signature: `void ClearQueued()`
+
+Clears (cancels) all attacks this Pawn has queued, as if it were affected by smoke.
 
 ### Fall
 
