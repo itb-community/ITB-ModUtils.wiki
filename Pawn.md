@@ -100,6 +100,8 @@ Signature: `boolean FireWeapon(Point, int)`
 
 Orders the Pawn to fire its weapon in the specified index at the specified location. This ends the Pawn's turn, but can be used to fire the Pawn's weapon even if its turn is over. Returns `false` if the weapon cannot be fired at the specified point, or the Pawn doesn't have a weapon equipped at the specified index. `true` if the weapon has been successfully fired.
 
+Index is 1-based: value of 1 corresponds to the first weapon the Pawn has equipped; 2 to the second weapon.
+
 *Note*: if the weapon in the specified index is a passive, the Pawn's turn is ended and the screen shakes, but no damage is done.
 
 ### FlyAway
@@ -332,7 +334,11 @@ Returns `true` if this Pawn moves by teleporting directly to its destination. `f
 
 ### ~IsUndoPossible~
 
-### ~IsWeaponArmed~
+### IsWeaponArmed
+
+Signature: `boolean IsWeaponArmed()`
+
+Appears to return `true` if it is currently the Pawn's turn, and it hasn't taken an action yet. Appears to always return `false` for non-player pawns.
 
 ### Kill
 
@@ -413,7 +419,25 @@ Signature: `void SetMoveSpeed(int)`
 
 Sets the move speed of this Pawn to the specified value. Negative values are capped to 0.
 
-### ~SetMutation~
+### SetMutation
+
+Signature: `void SetMutation(int)`
+
+Appears to be used to apply effects of Psions' auras to the Pawn. Visual and sound effects associated with each status effect are played, and the status effect is applied to the Pawn. If there's no Psion associated with the given effect currently on the board and on the Pawn's team, the effect is immediately removed.
+
+Calling this function when the Pawn is affected by the specified aura has no effect. Calling it with a different argument when the Pawn is already affected by another aura clears the old aura's effect.
+
+| Argument value | Description |
+|---|---|
+| 0 | Removes existing mutation (no effect if not affected by any mutation) |
+| 1 | Extra health |
+| 2 | Unknown (missing effect icon) |
+| 3 | Unknown (missing effect icon) |
+| 4 | Regeneration |
+| 5 | Armored |
+| 6 | Explosive |
+| 7 | Overpowered |
+| 8 | Tentacle (damage every turn) |
 
 ### SetNeutral
 
