@@ -221,7 +221,11 @@ Signature: `void GuardPawn(boolean)`
 
 Doesn't make the Pawn unpushable. Appears to have no effect, regardless of the argument.
 
-### ~IsAbility~
+### IsAbility
+
+Signature: `boolean IsAbility(string)`
+
+Checks whether this Pawn has the specified pilot skill, and if that skill requires power to function, checks if it is powered. If so, returns `true`; otherwise returns `false`.
 
 ### IsAcid
 
