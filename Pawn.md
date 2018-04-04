@@ -253,9 +253,7 @@ Returns `true` if this Pawn has been damaged and is no longer at full HP. Return
 
 Signature: `boolean IsDead()`
 
-Appears to always return `false`.
-
-Hypothesis: returns `true` when the Pilot in the Mech has died.
+Returs `true` if Pawn's health is at 0. `false` otherwise.
 
 ### IsEnemy
 
