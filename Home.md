@@ -4,6 +4,8 @@
   * [[Installing Mods|installing-mods]]
   * [[Creating Mods|creating-mods]]
 
+* [[Events]]
+
 * Userdata types and functions used by the game
   * [All](https://gist.github.com/Tarmean/39ba61569585d91fcd37517ebca68fc9)
   * [[Global|global-functions]]
